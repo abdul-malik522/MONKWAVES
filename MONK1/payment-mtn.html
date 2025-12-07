@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pay with MTN Uganda - Automatic Account Activation for MONKWAVES">
+    <title>Pay With MTN Uganda - MONKWAVES</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="payment-container">
+        <div class="card payment-card">
+            <div class="payment-header">
+                <div class="payment-icon">📱</div>
+                <h1 class="payment-title">Pay With MTN Uganda</h1>
+                <p class="payment-subtitle">Automatic Account Activation</p>
+            </div>
+
+            <div class="steps-container">
+                <h3 class="steps-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 11 12 14 22 4"></polyline>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    Follow These Steps
+                </h3>
+
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <p class="step-text">Dial <span class="step-value">*165*3#</span> on your MTN SIM</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <p class="step-text">Enter ID: <span class="step-value">484015</span>
+                            <button class="copy-button" onclick="copyToClipboard('484015')">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy ID
+                            </button>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <p class="step-text">Enter Amount: <span class="step-value">19,000</span></p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <p class="step-text">Select Pay Using Mobile Money</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <p class="step-text">Confirm: <span class="step-value">SCITECH</span></p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <p class="step-text">Enter your MTN PIN</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="phoneNumber" class="form-label">
+                    Enter Phone Number Used to pay below and press Activate Now
+                </label>
+                <input type="tel" id="phoneNumber" name="phoneNumber" class="form-input"
+                    placeholder="enter number starting 2567XXXXXXXXX">
+            </div>
+
+            <button class="btn btn-success btn-block" onclick="activateAccount()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    style="margin-right: 0.5rem;">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                DONE PAYING? ACTIVATE NOW
+            </button>
+
+            <div style="margin-top: 2rem; text-align: center;">
+                <p style="font-weight: 600; margin-bottom: 1rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="vertical-align: middle;">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                    Your transactions will appear here
+                </p>
+                <table class="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>TID</th>
+                            <th>AMOUNT</th>
+                            <th>MOBILE</th>
+                            <th>NETWORK</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionBody">
+                        <tr>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 2rem; text-align: center;">
+                <p class="text-gray text-small">Don't have MTN?</p>
+                <a href="payment-airtel.html" class="text-purple" style="font-weight: 600;">Pay with Airtel Uganda
+                    instead</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const button = event.target.closest('.copy-button');
+                const originalText = button.innerHTML;
+                button.innerHTML = `
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    Copied!
+                `;
+                button.style.background = 'var(--success-green)';
+                button.style.color = 'var(--white)';
+
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.style.background = '';
+                    button.style.color = '';
+                }, 2000);
+            });
+        }
+
+        function activateAccount() {
+            const phoneNumber = document.getElementById('phoneNumber').value;
+
+            if (!phoneNumber || phoneNumber.length < 10) {
+                alert('Please enter a valid phone number');
+                return;
+            }
+
+            // Simulate transaction verification
+            const transactionBody = document.getElementById('transactionBody');
+            const tid = 'TXN' + Math.floor(Math.random() * 1000000);
+
+            transactionBody.innerHTML = `
+                <tr style="animation: fadeInUp 0.5s ease-out;">
+                    <td style="font-weight: 600;">${tid}</td>
+                    <td style="color: var(--success-green); font-weight: 600;">19,000 UGX</td>
+                    <td>${phoneNumber}</td>
+                    <td style="color: var(--accent-orange); font-weight: 600;">MTN</td>
+                </tr>
+            `;
+
+            // Show success message
+            setTimeout(() => {
+                alert('🎉 Payment verified! Your account has been activated successfully!\n\nYou can now start earning with all 12+ methods.\n\nRedirecting to dashboard...');
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        // Add entrance animation
+        document.addEventListener('DOMContentLoaded', function () {
+            const card = document.querySelector('.payment-card');
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+
+            setTimeout(() => {
+                card.style.transition = 'all 0.6s ease-out';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+
+</html>

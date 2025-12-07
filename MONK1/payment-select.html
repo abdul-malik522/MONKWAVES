@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Account Activation - Choose your preferred payment method to activate your MONKWAVESaccount">
+    <title>Account Activation - MONKWAVES</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .payment-selection-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--spacing-xl);
+            background: var(--gray-50);
+        }
+
+        .payment-selection-card {
+            width: 100%;
+            max-width: 500px;
+            background: var(--white);
+            border-radius: var(--radius-2xl);
+            padding: var(--spacing-3xl);
+            box-shadow: var(--shadow-2xl);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .payment-selection-header {
+            text-align: center;
+            margin-bottom: var(--spacing-3xl);
+        }
+
+        .payment-selection-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .payment-selection-subtitle {
+            color: var(--gray-600);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .payment-buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+
+        .payment-method-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-md);
+            padding: 1.25rem 2rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            border: none;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-decoration: none;
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-method-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width var(--transition-base), height var(--transition-base);
+        }
+
+        .payment-method-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .payment-method-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .payment-method-btn:active {
+            transform: translateY(-2px);
+        }
+
+        .btn-airtel {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            box-shadow: 0 10px 30px -5px rgba(220, 38, 38, 0.4);
+        }
+
+        .btn-airtel:hover {
+            box-shadow: 0 15px 35px -5px rgba(220, 38, 38, 0.5);
+        }
+
+        .btn-mtn {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            box-shadow: 0 10px 30px -5px rgba(251, 191, 36, 0.4);
+        }
+
+        .btn-mtn:hover {
+            box-shadow: 0 15px 35px -5px rgba(251, 191, 36, 0.5);
+        }
+
+        .btn-dashboard {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 10px 30px -5px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-dashboard:hover {
+            box-shadow: 0 15px 35px -5px rgba(16, 185, 129, 0.5);
+        }
+
+        .payment-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .payment-selection-title {
+                font-size: 1.5rem;
+            }
+
+            .payment-method-btn {
+                font-size: 1rem;
+                padding: 1rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="payment-selection-container">
+        <div class="payment-selection-card">
+            <div class="payment-selection-header">
+                <h1 class="payment-selection-title">Account Activation</h1>
+                <p class="payment-selection-subtitle">Choose your preferred payment method to activate</p>
+            </div>
+
+            <div class="payment-buttons-container">
+                <a href="payment-airtel.html" class="payment-method-btn btn-airtel">
+                    <span class="payment-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                        </svg>
+                    </span>
+                    PAY WITH AIRTEL UGANDA
+                </a>
+
+                <a href="payment-mtn.html" class="payment-method-btn btn-mtn">
+                    <span class="payment-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                    </span>
+                    PAY WITH MTN UGANDA
+                </a>
+
+                <a href="index.html" class="payment-method-btn btn-dashboard">
+                    <span class="payment-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </span>
+                    GO TO DASHBOARD
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add entrance animation
+        document.addEventListener('DOMContentLoaded', function () {
+            const card = document.querySelector('.payment-selection-card');
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+
+            setTimeout(() => {
+                card.style.transition = 'all 0.6s ease-out';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 100);
+
+            // Add staggered animation to buttons
+            const buttons = document.querySelectorAll('.payment-method-btn');
+            buttons.forEach((button, index) => {
+                button.style.opacity = '0';
+                button.style.transform = 'translateX(-30px)';
+
+                setTimeout(() => {
+                    button.style.transition = 'all 0.5s ease-out';
+                    button.style.opacity = '1';
+                    button.style.transform = 'translateX(0)';
+                }, 300 + (index * 150));
+            });
+        });
+    </script>
+</body>
+
+</html>
